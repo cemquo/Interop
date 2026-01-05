@@ -1,0 +1,290 @@
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --font: 'Outfit', sans-serif;
+  --container-width: 800px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- HEADER --- */
+.main-header {
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.main-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.city-name {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* --- SECTIONS --- */
+.section {
+  margin-bottom: 4rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+/* --- WEATHER --- */
+.weather-forecast h2 { display: none; }
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.forecast-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  text-align: center;
+}
+
+.card-time {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.card-temp {
+  font-size: 2.25rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.card-details {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- TRAFFIC & MAP --- */
+#map {
+  height: 350px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.traffic-list h2 { display: none; }
+#incidents {
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+#incidents li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#incidents li:last-child { border-bottom: none; }
+
+/* --- HEALTH (COVID) --- */
+.chart-container {
+  height: 450px;
+  width: 100%;
+}
+
+/* --- HEALTH SUMMARY --- */
+.health-summary {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  flex: 1;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.trend-tag {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+.trend-up { background: #fee2e2; color: #ef4444; }
+.trend-down { background: #ecfdf5; color: #10b981; }
+
+/* --- AIR QUALITY --- */
+.air-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--accent-soft);
+  margin-bottom: 2rem;
+}
+
+.air-info h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.air-info p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.air-badge {
+  font-size: 2.25rem;
+  font-weight: 700;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.aq-good { border-left: 8px solid #10b981; background: linear-gradient(to right, #ecfdf5, #ffffff); }
+.aq-good .air-badge { color: #10b981; border: 2px solid #10b981; }
+
+.aq-moderate { border-left: 8px solid #f59e0b; background: linear-gradient(to right, #fffbeb, #ffffff); }
+.aq-moderate .air-badge { color: #f59e0b; border: 2px solid #f59e0b; }
+
+.aq-poor { border-left: 8px solid #ef4444; background: linear-gradient(to right, #fef2f2, #ffffff); }
+.aq-poor .air-badge { color: #ef4444; border: 2px solid #ef4444; }
+
+.aq-extreme { border-left: 8px solid #7c3aed; background: linear-gradient(to right, #f5f3ff, #ffffff); }
+.aq-extreme .air-badge { color: #7c3aed; border: 2px solid #7c3aed; }
+
+/* --- MAP MARKERS --- */
+.custom-poi-marker {
+  font-size: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  border: 2px solid var(--accent);
+}
+
+/* --- FOOTER --- */
+.main-footer {
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* --- UTILS --- */
+.error {
+  padding: 1rem;
+  background: #fef2f2;
+  color: #ef4444;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 600px) {
+  body { padding: 2rem 1rem; }
+  .header-meta { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .main-footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .forecast-grid { grid-template-columns: 1fr; }
+}
